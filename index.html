@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线资料库</title>
+  <meta name="description" content="一个免费、可部署到 GitHub Pages 的在线资料库">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <path d="M9 7h7M9 11h5"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">在线资料库</div>
+          <div class="brand-sub">把有用的东西，收在一个地方</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn ghost" id="exportBtn" type="button">导出数据</button>
+        <button class="btn primary" id="addBtn" type="button">新增条目</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>我的在线库</h1>
+        <p>搜索、分类、收藏。数据存在 <code>data.js</code>，推送到 GitHub 就能变成公开网址。</p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="toolbar" aria-label="筛选工具">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input id="searchInput" type="search" placeholder="搜索标题、描述或标签…" autocomplete="off">
+      </div>
+      <div class="toolbar-right">
+        <label class="select-wrap">
+          <span class="sr-only">排序方式</span>
+          <select id="sortSelect">
+            <option value="newest">最近更新</option>
+            <option value="oldest">最早添加</option>
+            <option value="title">标题排序</option>
+          </select>
+        </label>
+        <button class="btn toggle" id="favToggle" type="button" aria-pressed="false">只看收藏</button>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="分类筛选">
+      <div class="chip-row" id="categoryChips"></div>
+      <div class="chip-row sub" id="tagChips"></div>
+    </section>
+
+    <section class="results-head">
+      <span id="resultCount">共 0 条</span>
+      <span class="hint" id="activeFilter"></span>
+    </section>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+
+    <div class="empty" id="emptyState" hidden>
+      <div class="empty-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5M8 11h6"></path>
+        </svg>
+      </div>
+      <h2>没有匹配的条目</h2>
+      <p>换个关键词，或清掉筛选条件试试。</p>
+      <button class="btn ghost" id="resetBtn" type="button">清空筛选</button>
+    </div>
+  </main>
+
+  <footer class="footer wrap">
+    <span>静态站点 · 免费托管于 GitHub Pages</span>
+    <a href="README.md">部署说明</a>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">新增条目</h2>
+        <button class="icon-btn" id="closeModal" type="button" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <form id="itemForm">
+        <label class="field">
+          <span>标题 <b>*</b></span>
+          <input name="title" required maxlength="80" placeholder="例如：MDN Web 文档">
+        </label>
+        <label class="field">
+          <span>链接 <b>*</b></span>
+          <input name="url" required type="url" placeholder="https://developer.mozilla.org/zh-CN/">
+        </label>
+        <label class="field">
+          <span>分类</span>
+          <input name="category" list="categoryOptions" maxlength="24" placeholder="教程文档">
+          <datalist id="categoryOptions"></datalist>
+        </label>
+        <label class="field">
+          <span>描述</span>
+          <textarea name="description" rows="3" maxlength="240" placeholder="一句话说明这个资源能干什么"></textarea>
+        </label>
+        <label class="field">
+          <span>标签</span>
+          <input name="tags" maxlength="120" placeholder="前端, 文档, 查询（逗号分隔）">
+        </label>
+        <p class="form-note">浏览器本地新增的条目只保存在当前设备。点「导出数据」可拿到 JSON，合并进 <code>data.js</code> 后所有人可见。</p>
+        <div class="modal-foot">
+          <button class="btn ghost" type="button" id="cancelModal">取消</button>
+          <button class="btn primary" type="submit">保存条目</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
