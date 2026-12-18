@@ -2,15 +2,6 @@
 // 字段：id（唯一）、title、url、category、description、tags（数组）、createdAt（YYYY-MM-DD）
 window.LIBRARY_DATA = [
   {
-    id: "getac-support",
-    title: "Getac 驱动与软件下载",
-    url: "https://support.getac.com/Service/F0020/Index?lang=100125&region=100023",
-    category: "工作工具",
-    description: "Getac 官方支持页，按机型下载 BIOS、EC、固件、驱动程序与用户手册。",
-    tags: ["Getac", "BIOS", "驱动", "固件"],
-    createdAt: "2026-12-18"
-  },
-  {
     id: "mdn",
     title: "MDN Web 文档",
     url: "https://developer.mozilla.org/zh-CN/",
