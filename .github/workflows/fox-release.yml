@@ -1,0 +1,44 @@
+name: Fox Clash Release
+
+on:
+  push:
+    paths:
+      - 'fox-release/latest.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read release spec
+        id: spec
+        run: |
+          V=$(jq -r '.version' fox-release/latest.json)
+          URL=$(jq -r '.apk_url' fox-release/latest.json)
+          SHA=$(jq -r '.sha256' fox-release/latest.json)
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Download and verify APK
+        run: |
+          V="${{ steps.spec.outputs.version }}"
+          curl -fL --retry 3 --retry-delay 2 -o "FoxClash-$V-android-arm64.apk" "${{ steps.spec.outputs.url }}"
+          printf '%s  %s\n' "${{ steps.spec.outputs.sha }}" "FoxClash-$V-android-arm64.apk" > "FoxClash-$V-SHA256SUMS"
+          sha256sum -c "FoxClash-$V-SHA256SUMS"
+          ls -l
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ steps.spec.outputs.version }}"
+          NOTES=$(jq -r '.notes // ""' fox-release/latest.json)
+          gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" --draft --title "Fox Clash $V" --notes "${NOTES:-Fox Clash $V}"
+          gh release upload "v$V" "FoxClash-$V-android-arm64.apk" "FoxClash-$V-SHA256SUMS" --clobber
+          gh release edit "v$V" --draft=false
