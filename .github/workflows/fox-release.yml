@@ -26,22 +26,29 @@ jobs:
           echo "win_sha=$(jq -r '.windows.sha256 // ""' fox-release/latest.json)" >> "$GITHUB_OUTPUT"
 
       - name: Download and verify assets
+        env:
+          APK_URL: ${{ steps.spec.outputs.apk_url }}
+          APK_SHA: ${{ steps.spec.outputs.apk_sha }}
+          WIN_URL: ${{ steps.spec.outputs.win_url }}
+          WIN_SHA: ${{ steps.spec.outputs.win_sha }}
+          V: ${{ steps.spec.outputs.version }}
         run: |
           set -euo pipefail
-          V="${{ steps.spec.outputs.version }}"
           SUM="FoxClash-$V-SHA256SUMS"
           : > "$SUM"
+          fetch() { curl -fL --http1.1 --connect-timeout 20 --max-time 600 --speed-limit 20000 --speed-time 60 \
+              --retry 3 --retry-delay 3 --retry-all-errors -o "$2" "$1"; }
 
-          APK="FoxClash-$V-android-arm64.apk"
-          if [ -n "${{ steps.spec.outputs.apk_url }}" ]; then
-            curl -fL --http1.1 --retry 5 --retry-delay 3 --retry-all-errors --max-time 900 -o "$APK" "${{ steps.spec.outputs.apk_url }}"
-            printf '%s  %s\n' "${{ steps.spec.outputs.apk_sha }}" "$APK" >> "$SUM"
+          if [ -n "$APK_URL" ]; then
+            APK="FoxClash-$V-android-arm64.apk"
+            fetch "$APK_URL" "$APK"
+            printf '%s  %s\n' "$APK_SHA" "$APK" >> "$SUM"
           fi
 
-          WIN="FoxClash-$V-windows-amd64-setup.exe"
-          if [ -n "${{ steps.spec.outputs.win_url }}" ]; then
-            curl -fL --http1.1 --retry 5 --retry-delay 3 --retry-all-errors --max-time 900 -o "$WIN" "${{ steps.spec.outputs.win_url }}"
-            printf '%s  %s\n' "${{ steps.spec.outputs.win_sha }}" "$WIN" >> "$SUM"
+          if [ -n "$WIN_URL" ]; then
+            WIN="FoxClash-$V-windows-amd64-setup.exe"
+            fetch "$WIN_URL" "$WIN"
+            printf '%s  %s\n' "$WIN_SHA" "$WIN" >> "$SUM"
           fi
 
           cat "$SUM"
