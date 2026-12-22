@@ -1,10 +1,10 @@
 {
-  "version": "0.9.11",
-  "apk_url": "https://aka.doubaocdn.com/s/0gudwyARKt",
-  "sha256": "7fb17808743845da69c4f1b32cb4475eba25e3aa643b2e925d86d6ca1080dac8",
+  "version": "0.9.12",
+  "apk_url": "https://aka.doubaocdn.com/s/dm1IJAo428",
+  "sha256": "eb05dfdd7ead2dd4a6d62d8cd8e34eca96dad31f3fa3ef0d7678c31c134d5826",
   "windows": {
-    "url": "https://aka.doubaocdn.com/s/mRdfcE7irD",
-    "sha256": "c36f73c408619d116526701c0c0b17740999f89e9e158bb54219ecac242a2cae"
+    "url": "https://aka.doubaocdn.com/s/Ba5cJdKfro",
+    "sha256": "83d32c068c82617d97c6259149faa16572591e257ca1391e73a9ed491210ff97"
   },
-  "notes": "Fox Clash 0.9.11：电脑版加入自己的自动更新（下载后无需管理员权限，自己覆盖并重启）；安卓端同步升版到 0.9.11。"
+  "notes": "Fox Clash 0.9.12：电脑版自更新链路实测通过（下载→无需管理员权限覆盖→自动重启）；安卓端同步升版。"
 }
