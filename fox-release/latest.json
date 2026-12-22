@@ -1,6 +1,6 @@
 {
-  "version": "0.9.9",
-  "apk_url": "https://aka.doubaocdn.com/s/qvuVjegvk1",
-  "sha256": "fdc1ec68d23e77f4a92ac284fa251fdd9ccdc53d828d9814852d1b486ff59e43",
-  "notes": "Fox Clash 0.9.9：关于页只保留「项目」入口；移除 Telegram/内核/UI 链接；贡献者改为 Fox（开发者）+ Fox（应用图标设计）。"
+  "version": "0.9.10",
+  "apk_url": "https://aka.doubaocdn.com/s/zbbPgscJ8W",
+  "sha256": "df8ad807f5163281fbcda08efef3bff5d1cbfa1968a9592b4bae4b7818e5ff8f",
+  "notes": "Fox Clash 0.9.10：全套图标换为蓝青渐变小狐狸（自适应图标/圆形图标/单色图标/启动页/应用内 logo 同步更新）。"
 }
