@@ -28,7 +28,7 @@ jobs:
       - name: Download and verify APK
         run: |
           V="${{ steps.spec.outputs.version }}"
-          curl -fL --retry 3 --retry-delay 2 -o "FoxClash-$V-android-arm64.apk" "${{ steps.spec.outputs.url }}"
+          curl -fL --http1.1 --retry 5 --retry-delay 3 --retry-all-errors --max-time 600 -o "FoxClash-$V-android-arm64.apk" "${{ steps.spec.outputs.url }}"
           printf '%s  %s\n' "${{ steps.spec.outputs.sha }}" "FoxClash-$V-android-arm64.apk" > "FoxClash-$V-SHA256SUMS"
           sha256sum -c "FoxClash-$V-SHA256SUMS"
           ls -l
