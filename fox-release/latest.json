@@ -1,8 +1,8 @@
 {
   "version": "0.9.19",
   "windows": {
-    "url": "https://aka.doubaocdn.com/s/3Y9WcSoect",
-    "sha256": "3f58f79764f37e7c2d7fa3b75eff711d62c038d93c30d7f686d7bc4888176e00"
+    "url": "https://aka.doubaocdn.com/s/OyBMVUhy0L",
+    "sha256": "ea56eb722e4dbee69ee4c34f006453f18ab6ffca26048ceee145eb8b50773af5"
   },
-  "notes": "Fox Clash 0.9.19：更新检测改为多源——manifest 先直连 raw，失败即改走系统 curl，并兼容 jsDelivr 镜像；下载同样有 curl 回退，取回后逐个校验 sha256。检测到新版本自动下载、自动替换、自动重启，全程无需任何点击。"
+  "notes": "Fox Clash 0.9.19：更新检测改为多源——manifest 先直连 raw，失败即改走系统 curl，并兼容 jsDelivr 镜像；下载同样有 curl 回退，取回后逐个校验 sha256。安装器修正了目录型条目（Compress-Archive 不带目录位）导致的 extract failed，并增加重试与残留清理。检测到新版本自动下载、自动替换、自动重启，全程无需任何点击。"
 }
