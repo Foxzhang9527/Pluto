@@ -1,8 +1,10 @@
 {
   "version": "0.9.20",
+  "apk_url": "https://aka.doubaocdn.com/s/cFlz8VbiY6",
+  "sha256": "50d51f9a76eb4fcd3dee21e4e0a03dcdedba30f4900996a945950c9555bdf12f",
   "windows": {
     "url": "https://aka.doubaocdn.com/s/ND1YUPCGKw",
     "sha256": "028b8dc35814401f01aa28ab95352ac713812da2b4f5a5e26a83ac1225548a5e"
   },
-  "notes": "Fox Clash 0.9.20：零点击自动更新实测跑通——启动检测→静默下载（直连 / 系统 curl / jsDelivr 三级源）→sha256 校验→静默解包覆盖→自动重启，全程无任何点击。安装器修复了 zip 目录条目导致的 Access is denied，并加入重试、残留清理与失败回退。"
+  "notes": "Fox Clash 0.9.20：电脑版零点击自动更新实测跑通——启动检测→静默下载（直连 / 系统 curl / jsDelivr 三级源）→sha256 校验→静默解包覆盖→自动重启，全程无任何点击；安卓版升到同一版本，图标同步。安装器修复了 zip 目录条目导致的 Access is denied，并加入重试与残留清理。"
 }
