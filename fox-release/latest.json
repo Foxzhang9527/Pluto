@@ -1,10 +1,8 @@
 {
-  "version": "0.9.16",
-  "apk_url": "https://aka.doubaocdn.com/s/cfJZq09ov4",
-  "sha256": "f635366ff7d090366682a7a158206b968ba4adb5d3893bd6cf45cd78ff7dc3dc",
+  "version": "0.9.18",
   "windows": {
-    "url": "https://aka.doubaocdn.com/s/1fjU3E12FA",
-    "sha256": "8c35a9b2f73b8096b0ac0013dc3e3701625e6de178f03fd7a9c4ab5b18d4a771"
+    "url": "https://aka.doubaocdn.com/s/zwnbIqwZEp",
+    "sha256": "8d9226fccc13a121126143245d267f913092616f24b6e33b37da4c5c1d42e056"
   },
-  "notes": "Fox Clash 0.9.16：电脑版零点击自动更新为你实测通过——启动检测到新版本即自动下载、自动替换并重启，全程无需任何点击；下载优先走 CDN 镜像并逐个校验 sha256，GitHub 直连受限的网络也能完成更新。"
+  "notes": "Fox Clash 0.9.18：修复本机更新链路里应用内 HTTPS 请求失败的问题——manifest 改为经系统 curl 取回（同一台机器上系统网络可通、Dart 自带 TLS 栈不通），拿到链接后同样用 curl 下载并逐个校验 sha256。启动检测到新版本后自动下载、自动替换、自动重启，全程无需任何点击。"
 }
