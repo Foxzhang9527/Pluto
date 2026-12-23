@@ -65,3 +65,18 @@ jobs:
           gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" --draft --title "Fox Clash $V" --notes "${NOTES:-Fox Clash $V}"
           gh release upload "v$V" FoxClash-$V-* --clobber
           gh release edit "v$V" --draft=false
+
+      - name: Prune older releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          V="${{ steps.spec.outputs.version }}"
+          KEEP="v$V"
+          gh api --paginate "repos/${{ github.repository }}/releases?per_page=100" \
+            --jq '.[] | select(.tag_name != "'"$KEEP"'") | "\(.id) \(.tag_name)"' \
+            | while read -r id tag; do
+                echo "deleting release $tag ($id)"
+                gh api -X DELETE "repos/${{ github.repository }}/releases/$id" >/dev/null
+              done
+          gh release list --limit 20
