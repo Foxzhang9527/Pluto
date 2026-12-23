@@ -1,0 +1,10 @@
+{
+  "name": "climate-watch",
+  "version": "1.0.0",
+  "description": "Global Climate & Disaster Watch",
+  "main": "main.js",
+  "author": "Fox",
+  "dependencies": {
+    "electron": "^45.7.0"
+  }
+}
