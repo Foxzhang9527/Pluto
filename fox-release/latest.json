@@ -1,8 +1,8 @@
 {
-  "version": "0.9.18",
+  "version": "0.9.19",
   "windows": {
-    "url": "https://aka.doubaocdn.com/s/zwnbIqwZEp",
-    "sha256": "8d9226fccc13a121126143245d267f913092616f24b6e33b37da4c5c1d42e056"
+    "url": "https://aka.doubaocdn.com/s/3Y9WcSoect",
+    "sha256": "3f58f79764f37e7c2d7fa3b75eff711d62c038d93c30d7f686d7bc4888176e00"
   },
-  "notes": "Fox Clash 0.9.18：修复本机更新链路里应用内 HTTPS 请求失败的问题——manifest 改为经系统 curl 取回（同一台机器上系统网络可通、Dart 自带 TLS 栈不通），拿到链接后同样用 curl 下载并逐个校验 sha256。启动检测到新版本后自动下载、自动替换、自动重启，全程无需任何点击。"
+  "notes": "Fox Clash 0.9.19：更新检测改为多源——manifest 先直连 raw，失败即改走系统 curl，并兼容 jsDelivr 镜像；下载同样有 curl 回退，取回后逐个校验 sha256。检测到新版本自动下载、自动替换、自动重启，全程无需任何点击。"
 }
