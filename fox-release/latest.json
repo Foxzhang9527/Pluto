@@ -1,10 +1,10 @@
 {
-  "version": "0.9.12",
-  "apk_url": "https://aka.doubaocdn.com/s/dm1IJAo428",
-  "sha256": "eb05dfdd7ead2dd4a6d62d8cd8e34eca96dad31f3fa3ef0d7678c31c134d5826",
+  "version": "0.9.14",
+  "apk_url": "https://aka.doubaocdn.com/s/ASVPgkPmLR",
+  "sha256": "7d3749e5cb752b96a32f0463bbee906883cf634dc0f814676d9938b8ceaf9a68",
   "windows": {
-    "url": "https://aka.doubaocdn.com/s/Ba5cJdKfro",
-    "sha256": "83d32c068c82617d97c6259149faa16572591e257ca1391e73a9ed491210ff97"
+    "url": "https://aka.doubaocdn.com/s/fPYdau5HKw",
+    "sha256": "e1f5c019f90fb1a6194b6f7af36f5582cb7077cf164f6849097107cf588da3d3"
   },
-  "notes": "Fox Clash 0.9.12：电脑版自更新链路实测通过（下载→无需管理员权限覆盖→自动重启）；安卓端同步升版。重塑下载稳定性。"
+  "notes": "Fox Clash 0.9.14：电脑版支持零点击自动更新（启动检测到新版本后自动下载、自动替换并重启，无需任何确认）；新增 raw 镜像回退，GitHub 直连受限时改走镜像下载并逐个校验 sha256。"
 }
