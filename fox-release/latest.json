@@ -1,8 +1,8 @@
 {
-  "version": "0.9.19",
+  "version": "0.9.20",
   "windows": {
-    "url": "https://aka.doubaocdn.com/s/OyBMVUhy0L",
-    "sha256": "ea56eb722e4dbee69ee4c34f006453f18ab6ffca26048ceee145eb8b50773af5"
+    "url": "https://aka.doubaocdn.com/s/ND1YUPCGKw",
+    "sha256": "028b8dc35814401f01aa28ab95352ac713812da2b4f5a5e26a83ac1225548a5e"
   },
-  "notes": "Fox Clash 0.9.19：更新检测改为多源——manifest 先直连 raw，失败即改走系统 curl，并兼容 jsDelivr 镜像；下载同样有 curl 回退，取回后逐个校验 sha256。安装器修正了目录型条目（Compress-Archive 不带目录位）导致的 extract failed，并增加重试与残留清理。检测到新版本自动下载、自动替换、自动重启，全程无需任何点击。"
+  "notes": "Fox Clash 0.9.20：零点击自动更新实测跑通——启动检测→静默下载（直连 / 系统 curl / jsDelivr 三级源）→sha256 校验→静默解包覆盖→自动重启，全程无任何点击。安装器修复了 zip 目录条目导致的 Access is denied，并加入重试、残留清理与失败回退。"
 }
