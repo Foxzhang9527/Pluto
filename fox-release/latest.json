@@ -1,10 +1,10 @@
 {
-  "version": "0.9.20",
-  "apk_url": "https://aka.doubaocdn.com/s/cFlz8VbiY6",
-  "sha256": "50d51f9a76eb4fcd3dee21e4e0a03dcdedba30f4900996a945950c9555bdf12f",
+  "version": "0.9.21",
+  "apk_url": "https://aka.doubaocdn.com/s/AQ6LPz5AMj",
+  "sha256": "f1e277afed46f7538df7b828ca97ef156558da76684a414710afd09d1ba5ddfc",
   "windows": {
-    "url": "https://aka.doubaocdn.com/s/ND1YUPCGKw",
-    "sha256": "028b8dc35814401f01aa28ab95352ac713812da2b4f5a5e26a83ac1225548a5e"
+    "url": "https://aka.doubaocdn.com/s/ys8ZJUsN0r",
+    "sha256": "8131dd95043abd6092bbb129043e3db59e6e7833ca590ee54e9cb7660434caf5"
   },
-  "notes": "Fox Clash 0.9.20：电脑版零点击自动更新实测跑通——启动检测→静默下载（直连 / 系统 curl / jsDelivr 三级源）→sha256 校验→静默解包覆盖→自动重启，全程无任何点击。安卓版同步到 0.9.20，小狐狸图标一致。发布流程改为只保留最新一版：每次发版自动清理旧 release，本机与云主机上的旧安装包也已清空。"
+  "notes": "Fox Clash 0.9.21: Windows and Android builds are now compiled with APP_ENV=stable, so the red PRE banner in the top-right corner is gone. No other behavior change; auto-update, icons and the About page are unchanged."
 }
