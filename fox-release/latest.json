@@ -1,6 +1,6 @@
 {
-  "version": "0.9.22",
-  "apk_url": "https://aka.doubaocdn.com/s/H1h4KxEjj2",
-  "sha256": "5fc1c1b227d6d2e107a95bd54580139c6e8f9811ca8f17acdd62945017804af4",
-  "notes": "Fox Clash 0.9.22 is the single Fox Clash build in this repository. A Network speed test page now sits in Tools > Core > Network: it measures the current proxy exit's latency, jitter, download and upload through the app's own mixed port, so the numbers describe the node actually in use, and the page shows the exit IP and region with a gauge and a live graph. Desktop builds follow their own entry in the manifest, so a manifest without one never prompts them; releases are pruned to this tag on every publish."
+  "version": "0.9.23",
+  "apk_url": "https://aka.doubaocdn.com/s/VP8V2c6U9e",
+  "sha256": "8ef482c22bb730cff5046b5f4597511db696117a8ca942b8129afd04985b5a74",
+  "notes": "Fox Clash 0.9.23: the Network speed test page is laid out again. It now clears the floating title bar instead of sliding under it, the target switch and the exit readout sit above the gauge, the gauge fills the space left on the screen (arc plus a large centre reading, no needle crossing the numbers), and the graph moves into its own card so the page no longer ends in a blank half-screen. Measurement logic is unchanged."
 }
