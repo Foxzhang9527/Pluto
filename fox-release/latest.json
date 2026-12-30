@@ -1,10 +1,16 @@
 {
   "version": "0.9.21",
-  "apk_url": "https://aka.doubaocdn.com/s/AQ6LPz5AMj",
-  "sha256": "f1e277afed46f7538df7b828ca97ef156558da76684a414710afd09d1ba5ddfc",
+  "apk_url": "https://aka.doubaocdn.com/s/XXKckCdNNz",
+  "sha256": "74f49e0f8381be25eec7df4f77da20d108f8d35f806d5db4fa2041fb431a5449",
+  "android": {
+    "version": "0.9.22",
+    "url": "https://aka.doubaocdn.com/s/XXKckCdNNz",
+    "sha256": "74f49e0f8381be25eec7df4f77da20d108f8d35f806d5db4fa2041fb431a5449"
+  },
   "windows": {
+    "version": "0.9.21",
     "url": "https://aka.doubaocdn.com/s/ys8ZJUsN0r",
     "sha256": "8131dd95043abd6092bbb129043e3db59e6e7833ca590ee54e9cb7660434caf5"
   },
-  "notes": "Fox Clash 0.9.21: Windows and Android builds are now compiled with APP_ENV=stable, so the red PRE banner in the top-right corner is gone. No other behavior change; auto-update, icons and the About page are unchanged."
+  "notes": "Fox Clash 0.9.22 (Android): a Network speed test page now sits in Tools > Core > Network. It measures the current proxy exit's latency, jitter, download and upload through the app's own mixed port, so the numbers describe the node actually in use; the page shows the exit IP and region, a gauge, a live graph, and switches between Cloudflare and a domestic mirror. Windows builds are unchanged at 0.9.21, and the manifest now answers each platform with its own version."
 }
