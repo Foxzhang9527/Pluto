@@ -102,13 +102,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
           V="${{ steps.spec.outputs.version }}"
-          KEEP="v$V"
-          gh api --paginate "repos/${{ github.repository }}/releases?per_page=100" \
-            --jq '.[] | select(.tag_name != "'"'"'$KEEP"'"'"') | "\(.id) \(.tag_name)"' \
-            | while read -r id tag; do
-                echo "deleting release $tag ($id)"
-                gh api -X DELETE "repos/${{ github.repository }}/releases/$id" >/dev/null
+          gh release list --limit 100 --json tagName --jq '.[].tagName' \
+            | while read -r tag; do
+                [ -n "$tag" ] || continue
+                [ "$tag" = "v$V" ] && continue
+                echo "deleting $tag"
+                gh release delete "$tag" --yes --cleanup-tag || echo "could not delete $tag"
               done
           gh release list --limit 20
