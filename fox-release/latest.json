@@ -2,5 +2,5 @@
   "version": "0.9.22",
   "apk_url": "https://aka.doubaocdn.com/s/H1h4KxEjj2",
   "sha256": "5fc1c1b227d6d2e107a95bd54580139c6e8f9811ca8f17acdd62945017804af4",
-  "notes": "Fox Clash 0.9.22 is the single Fox Clash build in this repository. A Network speed test page now sits in Tools > Core > Network: it measures the current proxy exit's latency, jitter, download and upload through the app's own mixed port, so the numbers describe the node actually in use, and the page shows the exit IP and region with a gauge and a live graph. Desktop builds follow their own entry in the manifest, so a manifest without one never prompts them."
+  "notes": "Fox Clash 0.9.22 is the single Fox Clash build in this repository. A Network speed test page now sits in Tools > Core > Network: it measures the current proxy exit's latency, jitter, download and upload through the app's own mixed port, so the numbers describe the node actually in use, and the page shows the exit IP and region with a gauge and a live graph. Desktop builds follow their own entry in the manifest, so a manifest without one never prompts them; releases are pruned to this tag on every publish."
 }
