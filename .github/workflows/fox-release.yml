@@ -25,6 +25,7 @@ jobs:
           echo "apk_mirror=$(jq -r '.apk_mirror // ""' fox-release/latest.json)" >> "$GITHUB_OUTPUT"
           echo "win_url=$(jq -r '.windows.url // ""' fox-release/latest.json)" >> "$GITHUB_OUTPUT"
           echo "win_sha=$(jq -r '.windows.sha256 // ""' fox-release/latest.json)" >> "$GITHUB_OUTPUT"
+          echo "win_mirror=$(jq -r '.windows.mirror // ""' fox-release/latest.json)" >> "$GITHUB_OUTPUT"
 
       - name: Download and verify assets
         env:
@@ -33,6 +34,7 @@ jobs:
           APK_MIRROR: ${{ steps.spec.outputs.apk_mirror }}
           WIN_URL: ${{ steps.spec.outputs.win_url }}
           WIN_SHA: ${{ steps.spec.outputs.win_sha }}
+          WIN_MIRROR: ${{ steps.spec.outputs.win_mirror }}
           V: ${{ steps.spec.outputs.version }}
         run: |
           set -euo pipefail
