@@ -22,6 +22,7 @@ jobs:
           echo "version=$V" >> "$GITHUB_OUTPUT"
           echo "apk_url=$(jq -r '.apk_url // ""' fox-release/latest.json)" >> "$GITHUB_OUTPUT"
           echo "apk_sha=$(jq -r '.sha256 // ""' fox-release/latest.json)" >> "$GITHUB_OUTPUT"
+          echo "apk_mirror=$(jq -r '.apk_mirror // ""' fox-release/latest.json)" >> "$GITHUB_OUTPUT"
           echo "win_url=$(jq -r '.windows.url // ""' fox-release/latest.json)" >> "$GITHUB_OUTPUT"
           echo "win_sha=$(jq -r '.windows.sha256 // ""' fox-release/latest.json)" >> "$GITHUB_OUTPUT"
 
@@ -29,6 +30,7 @@ jobs:
         env:
           APK_URL: ${{ steps.spec.outputs.apk_url }}
           APK_SHA: ${{ steps.spec.outputs.apk_sha }}
+          APK_MIRROR: ${{ steps.spec.outputs.apk_mirror }}
           WIN_URL: ${{ steps.spec.outputs.win_url }}
           WIN_SHA: ${{ steps.spec.outputs.win_sha }}
           V: ${{ steps.spec.outputs.version }}
@@ -36,18 +38,46 @@ jobs:
           set -euo pipefail
           SUM="FoxClash-$V-SHA256SUMS"
           : > "$SUM"
-          fetch() { curl -fL --http1.1 --connect-timeout 20 --max-time 600 --speed-limit 20000 --speed-time 60 \
-              --retry 3 --retry-delay 3 --retry-all-errors -o "$2" "$1"; }
+
+          # The CDN hands out a short-lived signed link and throttles hard on
+          # some runners, so a single curl is not enough: try each source a few
+          # times with a long budget before giving up.
+          fetch() {
+            for attempt in 1 2 3 4 5 6; do
+              rm -f "$2"
+              if curl -fL --http1.1 --connect-timeout 30 --max-time 900 \
+                  --speed-limit 10000 --speed-time 90 \
+                  --retry 4 --retry-delay 10 --retry-all-errors \
+                  -o "$2" "$1"; then
+                return 0
+              fi
+              echo "download attempt $attempt of $1 failed, retrying in 30s" >&2
+              sleep 30
+            done
+            return 1
+          }
+
+          fetch_any() {
+            local out="$1"
+            shift
+            for src in "$@"; do
+              [ -n "$src" ] || continue
+              echo "trying $src"
+              if fetch "$src" "$out"; then return 0; fi
+              echo "source $src exhausted" >&2
+            done
+            return 1
+          }
 
           if [ -n "$APK_URL" ]; then
             APK="FoxClash-$V-android-arm64.apk"
-            fetch "$APK_URL" "$APK"
+            fetch_any "$APK" "$APK_URL" "$APK_MIRROR"
             printf '%s  %s\n' "$APK_SHA" "$APK" >> "$SUM"
           fi
 
           if [ -n "$WIN_URL" ]; then
             WIN="FoxClash-$V-windows-amd64-setup.exe"
-            fetch "$WIN_URL" "$WIN"
+            fetch_any "$WIN" "$WIN_URL" "$WIN_MIRROR"
             printf '%s  %s\n' "$WIN_SHA" "$WIN" >> "$SUM"
           fi
 
@@ -74,7 +104,7 @@ jobs:
           V="${{ steps.spec.outputs.version }}"
           KEEP="v$V"
           gh api --paginate "repos/${{ github.repository }}/releases?per_page=100" \
-            --jq '.[] | select(.tag_name != "'"$KEEP"'") | "\(.id) \(.tag_name)"' \
+            --jq '.[] | select(.tag_name != "'"'"'$KEEP"'"'"') | "\(.id) \(.tag_name)"' \
             | while read -r id tag; do
                 echo "deleting release $tag ($id)"
                 gh api -X DELETE "repos/${{ github.repository }}/releases/$id" >/dev/null
